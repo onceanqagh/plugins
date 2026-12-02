@@ -93,6 +93,11 @@
   .credit{font-size:12px;opacity:.8}
   .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
   .tag{font:400 12px var(--slab);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--black);border-radius:5px;padding:1px 8px;background:#f4ead0aa}
+  .dls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .dl{font:400 13px var(--slab);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--red);color:var(--cream);border:3px solid var(--black);border-radius:8px;padding:6px 12px;box-shadow:3px 3px 0 var(--black)}
+  .dl:hover{background:var(--black)}
+  .dl.alt{background:transparent;color:var(--black);box-shadow:none}
+  .card:nth-child(3n+2) .dl.alt{color:var(--black)}
   .tag.st{border-color:var(--red);color:#8f2217;transform:rotate(-2deg);background:#f4ead0}
 
   /* ---------- infos ---------- */
@@ -336,10 +341,37 @@ function thumbGen(c){
 
 
 
-function thumb(c){return c.img?'<img src="'+c.img+'" alt="">':thumbGen(c)}
+function frameRG(inner,isImg){
+  var screen=isImg
+    ? '<image href="'+inner+'" x="110" y="44" width="200" height="150" preserveAspectRatio="xMidYMid slice"/>'
+    : '<rect x="110" y="44" width="200" height="150" fill="#0b0b0c"/><svg x="110" y="44" width="200" height="150" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">'+inner.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'')+'</svg>';
+  return '<svg viewBox="0 0 420 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+
+    '<defs><linearGradient id="rgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3c42"/><stop offset="1" stop-color="#202126"/></linearGradient></defs>'+
+    '<rect width="420" height="250" fill="#141416"/>'+
+    '<rect x="8" y="12" width="404" height="226" rx="38" fill="url(#rgb)" stroke="#000" stroke-width="3"/>'+
+    '<rect x="98" y="32" width="224" height="178" rx="10" fill="#08080a"/>'+screen+
+    '<g fill="#101114" stroke="#000" stroke-width="1.5"><rect x="46" y="84" width="14" height="46" rx="3"/><rect x="30" y="100" width="46" height="14" rx="3"/></g>'+
+    '<g fill="#cfc9b8" stroke="#000" stroke-width="1.5"><circle cx="388" cy="108" r="9"/><circle cx="368" cy="128" r="9"/><circle cx="368" cy="88" r="9"/><circle cx="348" cy="108" r="9"/></g>'+
+    '<g fill="#101114" stroke="#000" stroke-width="1.5"><circle cx="53" cy="178" r="14"/><circle cx="367" cy="184" r="14"/></g>'+
+    '<g fill="#101114" stroke="#000"><rect x="160" y="218" width="36" height="8" rx="4"/><rect x="224" y="218" width="36" height="8" rx="4"/></g>'+
+    '</svg>';
+}
+function thumb(c){
+  if(c.rg&&!c.mpc) return frameRG(c.img||thumbGen(c),!!c.img);
+  return c.img?'<img src="'+c.img+'" alt="">':thumbGen(c);
+}
 
 /* ---------- rendu ---------- */
 function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function safeUrl(u){u=String(u==null?'':u).trim();if(!u||/^(javascript|data|vbscript):/i.test(u))return '';return u.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function links(c){
+  var l=[],u,h='';
+  if(c.mpc&&(u=safeUrl(c.dl_mpc))) l.push(['MPC / Force',u]);
+  if(c.rg&&(u=safeUrl(c.dl_rg))) l.push(['RG35XX H',u]);
+  l.forEach(function(x){h+='<a class="dl" href="'+x[1]+'" target="_blank" rel="noopener" title="Télécharger — '+x[0]+'">↓ '+(l.length>1?x[0]:'Télécharger')+'</a>'});
+  if((u=safeUrl(c.src))) h+='<a class="dl alt" href="'+u+'" target="_blank" rel="noopener">→ Voir le projet</a>';
+  return h?'<div class="dls">'+h+'</div>':'';
+}
 function card(c){
   var b='';
   if(c.mpc) b+='<span class="tag">MPC / Force</span>';
@@ -350,7 +382,7 @@ function card(c){
     '<div class="cb"><div class="thumb">'+thumb(c)+'</div><div class="insp">'+esc(c.insp)+'</div>'+
     (c.text?'<p>'+esc(c.text)+'</p>':'')+
     (c.credit?'<div class="credit">'+esc(c.credit)+'</div>':'')+
-    '<div class="tags">'+b+'</div></div></article>';
+    '<div class="tags">'+b+'</div>'+links(c)+'</div></article>';
 }
 document.getElementById('grid-own').innerHTML=OWN.map(card).join('');
 document.getElementById('grid-ports').innerHTML=PORTS.map(card).join('');
