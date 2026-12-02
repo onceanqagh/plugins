@@ -170,7 +170,7 @@ window.PLUGINS = {
   "prog_text": "pour MPC / Force et console de poche. Certains sont prêts, d'autres encore sur l'établi.",
   "go_text": "Voir le catalogue ★",
   "cat_title": "Le catalogue",
-  "cat_text": "Instruments, inspirés de petits et grands classiques.",
+  "cat_text": "Instruments, inspirés de grands classiques.",
   "ports_title": "Ports & adaptations",
   "ports_text": "Des projets open source d'autres auteurs, adaptés pour la console ou la MPC. Chaque projet garde son auteur et sa licence mais souvent mieux que sur le FM-1",
   "infos_title": "Bon à savoir",
