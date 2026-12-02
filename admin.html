@@ -132,6 +132,38 @@ var KINDS=[
   ['sub','Mono avec clavier et bois'],['patch','Patchbay et câbles'],['sem','Panneau crème — potards noirs'],
   ['rand','Pads de percussion'],['lcd','Écran LCD (couleur au choix)']
 ];
+var SITE_DEFAULTS={
+ "man_kick": "Manifeste n° 1",
+ "man_title": "On ne joue plus.\nOn joue du synthé.",
+ "man_p1": "Ta console portable sait faire autre chose que des jeux. Branche un clavier MIDI, ouvre un instrument, et fais-la chanter.",
+ "man_p2": "Ici : des synthés et des boîtes à rythmes pour l'Akai MPC / Force et l'Anbernic RG35XX H. Fabriqués dans les Cévennes, à la main.",
+ "man_stamp": "Fait maison",
+ "mid_kick": "La coalition des synthés",
+ "hero1": "Rétro",
+ "hero2": "Synth",
+ "howto_title": "Mode d'emploi",
+ "howto": "D-pad : choisir · A / B : changer la valeur · L1 / L2 : pages · START : jouer aux touches.",
+ "prog_kick": "Au programme",
+ "prog_title": "Plus fort que le jeu vidéo",
+ "prog_b": "instruments et ports",
+ "prog_text": "pour MPC / Force et console de poche. Certains sont prêts, d'autres encore sur l'établi.",
+ "go_text": "Voir le catalogue ★",
+ "cat_title": "Le catalogue",
+ "cat_text": "Mes instruments, inspirés de grands classiques. Les vignettes sont des illustrations des interfaces, pas des captures d'écran.",
+ "ports_title": "Ports & adaptations",
+ "ports_text": "Des projets open source d'autres auteurs, adaptés pour la console ou la MPC. Chaque projet garde son auteur et sa licence.",
+ "infos_title": "Bon à savoir",
+ "infos_text": "L'état de chaque projet est indiqué tel qu'il est aujourd'hui.",
+ "info1_t": "Sur MPC / Force",
+ "info1_p": "Plugins ARM à copier sur le stockage de l'appareil. Sauvegarde ton projet avant d'installer : ce sont des logiciels communautaires.",
+ "info2_t": "Sur RG35XX H",
+ "info2_p": "Ports natifs pour Knulli, à copier dans le dossier des ports. Pilotage à la manette, ou en MIDI avec un clavier.",
+ "info3_t": "Versions",
+ "info3_p": "Beaucoup d'instruments sont encore en développement. « À tester » signifie que la version n'a pas encore tourné sur l'appareil.",
+ "foot_c": "© 2026 onceanquagh · instruments numériques indépendants · tous droits réservés",
+ "foot_p": "Les noms de travail font référence aux instruments qui les ont inspirés. Ces projets sont indépendants et non affiliés aux fabricants cités ; toutes les marques appartiennent à leurs propriétaires respectifs. Les vignettes sont des illustrations."
+};
+var SITE_GROUPS=[["Bandeau du haut — affiche de gauche (manifeste)", [["man_kick", "Petit titre", "i"], ["man_title", "Grand titre (Entrée = retour à la ligne)", "t", 3], ["man_p1", "Paragraphe 1", "t", 4], ["man_p2", "Paragraphe 2", "t", 4], ["man_stamp", "Tampon rouge", "i"]]], ["Bandeau du haut — affiche du centre (console)", [["mid_kick", "Petit titre", "i"], ["hero1", "Titre ligne 1 (rouge)", "i"], ["hero2", "Titre ligne 2 (noir)", "i"], ["howto_title", "Titre du mode d'emploi", "i"], ["howto", "Texte du mode d'emploi", "t", 3]]], ["Bandeau du haut — affiche de droite", [["prog_kick", "Petit titre", "i"], ["prog_title", "Grand titre", "t", 2], ["prog_b", "Texte en gras sous le compteur", "i"], ["prog_text", "Suite du texte", "t", 3], ["go_text", "Texte du bouton", "i"]]], ["Section catalogue", [["cat_title", "Titre", "i"], ["cat_text", "Description", "t", 3]]], ["Section ports", [["ports_title", "Titre", "i"], ["ports_text", "Description", "t", 3]]], ["Section « Bon à savoir »", [["infos_title", "Titre", "i"], ["infos_text", "Description", "t", 2], ["info1_t", "Bloc 1 — titre", "i"], ["info1_p", "Bloc 1 — texte", "t", 4], ["info2_t", "Bloc 2 — titre", "i"], ["info2_p", "Bloc 2 — texte", "t", 4], ["info3_t", "Bloc 3 — titre", "i"], ["info3_p", "Bloc 3 — texte", "t", 4]]], ["Pied de page", [["foot_c", "Ligne de copyright", "i"], ["foot_p", "Mentions", "t", 4]]]];
 var KEY='oq-plugins-draft';
 var DATA=window.PLUGINS||{own:[],ports:[]};
 var banner=document.getElementById('banner');
@@ -143,16 +175,17 @@ try{
     document.getElementById('drop').onclick=function(){localStorage.removeItem(KEY);location.reload();};}
 }catch(e){}
 DATA.own=DATA.own||[];DATA.ports=DATA.ports||[];
+DATA.site=Object.assign({},SITE_DEFAULTS,DATA.site||{});
 var sel={sec:'own',i:DATA.own.length?0:-1};
 
 function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
 function escA(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DATA));}catch(e){toast('Brouillon trop gros pour ce navigateur — télécharge plugins.js maintenant');}}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},2600);}
-function cur(){return sel.i>=0?DATA[sel.sec][sel.i]:null}
+function cur(){return (sel.sec==='site'||sel.i<0)?null:DATA[sel.sec][sel.i]}
 
 function renderList(){
-  var h='';
+  var h='<h2>Page d\'accueil</h2><div class="item'+(sel.sec==='site'?' sel':'')+'" data-sec="site" data-i="0"><span class="n">Textes du site</span></div>';
   [['own','Mes instruments'],['ports','Ports & adaptations']].forEach(function(s){
     h+='<h2>'+s[1]+'<button class="sm" data-add="'+s[0]+'">+ Ajouter</button></h2>';
     DATA[s[0]].forEach(function(c,i){
@@ -168,7 +201,24 @@ function preview(c){
   el.innerHTML=c.img?'<img src="'+escA(c.img)+'" alt="">':thumbGen(c);
 }
 
+function renderSite(){
+  var el=document.getElementById('edit'),h='<p class="hint" style="margin:0 0 6px">Les textes de la page d\'accueil. Laisse un champ vide pour retrouver le texte d\'origine.</p>';
+  SITE_GROUPS.forEach(function(g){
+    h+='<hr><h2 style="font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0">'+esc(g[0])+'</h2>';
+    g[1].forEach(function(f){
+      var v=DATA.site[f[0]];
+      h+='<label>'+esc(f[1])+'</label>'+(f[2]==='t'?'<textarea data-sk="'+f[0]+'" rows="'+(f[3]||3)+'" style="min-height:0">'+esc(v)+'</textarea>':'<input type="text" data-sk="'+f[0]+'" value="'+escA(v)+'">');
+    });
+  });
+  h+='<hr><div class="row"><button id="site-reset" class="dan">Rétablir tous les textes d\'origine</button></div>';
+  el.innerHTML=h;
+  [].forEach.call(el.querySelectorAll('[data-sk]'),function(e){
+    e.oninput=function(){DATA.site[this.getAttribute('data-sk')]=this.value||SITE_DEFAULTS[this.getAttribute('data-sk')];save();};
+  });
+  document.getElementById('site-reset').onclick=function(){if(confirm('Rétablir tous les textes d\'origine ?')){DATA.site=Object.assign({},SITE_DEFAULTS);save();renderSite();}};
+}
 function renderEdit(){
+  if(sel.sec==='site'){renderSite();return;}
   var c=cur(), el=document.getElementById('edit');
   if(!c){el.innerHTML='<div class="empty">Choisis un instrument à gauche, ou ajoute-en un.</div>';return;}
   var isPort=sel.sec==='ports';
@@ -261,7 +311,7 @@ document.getElementById('imp').onchange=function(){
   var r=new FileReader();
   r.onload=function(){
     try{var m=r.result.match(/window\.PLUGINS\s*=\s*([\s\S]*?);\s*$/);DATA=JSON.parse(m?m[1]:r.result);
-      DATA.own=DATA.own||[];DATA.ports=DATA.ports||[];sel={sec:'own',i:DATA.own.length?0:-1};save();renderList();renderEdit();toast('Fichier chargé');}
+      DATA.own=DATA.own||[];DATA.ports=DATA.ports||[];DATA.site=Object.assign({},SITE_DEFAULTS,DATA.site||{});sel={sec:'own',i:DATA.own.length?0:-1};save();renderList();renderEdit();toast('Fichier chargé');}
     catch(e){toast('Fichier non reconnu');}
   };
   r.readAsText(f);

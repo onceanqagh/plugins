@@ -61,7 +61,7 @@
   .poster.mid{background:var(--cream)}
   .poster.mid .in{padding:18px 14px 12px;text-align:center}
   .poster.mid h1{font-size:clamp(46px,6.4vw,84px);margin-bottom:10px}
-  .poster.mid h1 span{color:var(--black);text-shadow:none;-webkit-text-stroke:0}
+  .poster.mid h1 .s2{color:var(--black);text-shadow:none;-webkit-text-stroke:0}
   .console svg{width:100%;height:auto;display:block;border:3px solid var(--black);border-radius:10px;background:#2a2b30}
   .big{font:400 clamp(60px,9vw,108px)/.9 var(--cond);color:var(--red);text-shadow:3px 3px 0 var(--black)}
   .howto{margin:14px 6px 4px;border:2px dashed var(--black);border-radius:8px;padding:10px 12px;text-align:left;font-size:14.5px;line-height:1.35}.howto b{font:400 14px var(--slab);letter-spacing:.08em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
@@ -156,16 +156,16 @@
 
         <div class="tri">
           <div class="poster teal"><div class="in">
-            <p class="kick" style="color:#fff2d0;text-shadow:1px 1px 0 #000">Manifeste n° 1</p>
-            <h2>On ne joue plus.<br>On joue du synthé.</h2>
-            <p>Ta console portable sait faire autre chose que des jeux. Branche un clavier MIDI, ouvre un instrument, et fais-la chanter.</p>
-            <p>Ici : des synthés et des boîtes à rythmes pour l'Akai MPC / Force et l'Anbernic RG35XX H. Fabriqués dans les Cévennes, à la main.</p>
-            <span class="stamp">Fait maison</span>
+            <p class="kick" data-t="man_kick" style="color:#fff2d0;text-shadow:1px 1px 0 #000">Manifeste n° 1</p>
+            <h2 data-t="man_title">On ne joue plus.<br>On joue du synthé.</h2>
+            <p data-t="man_p1">Ta console portable sait faire autre chose que des jeux. Branche un clavier MIDI, ouvre un instrument, et fais-la chanter.</p>
+            <p data-t="man_p2">Ici : des synthés et des boîtes à rythmes pour l'Akai MPC / Force et l'Anbernic RG35XX H. Fabriqués dans les Cévennes, à la main.</p>
+            <span class="stamp" data-t="man_stamp">Fait maison</span>
           </div></div>
 
           <div class="poster mid"><div class="in">
-            <p class="kick">La coalition des synthés</p>
-            <h1>Rétro<br><span>Synth</span></h1>
+            <p class="kick" data-t="mid_kick">La coalition des synthés</p>
+            <h1><span data-t="hero1">Rétro</span><br><span class="s2" data-t="hero2">Synth</span></h1>
             <div class="console" role="img" aria-label="Console portable dont l'écran affiche « rétro gaming » avec « gaming » barré et remplacé par « synth »"><svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3b41"/><stop offset="1" stop-color="#232429"/></linearGradient>
@@ -209,15 +209,15 @@
         <!-- grille HP -->
         <g stroke="#101114" stroke-width="3" stroke-linecap="round"><line x1="60" y1="96" x2="60" y2="116"/><line x1="72" y1="96" x2="72" y2="116"/><line x1="84" y1="96" x2="84" y2="116"/><line x1="636" y1="96" x2="636" y2="116"/><line x1="648" y1="96" x2="648" y2="116"/><line x1="660" y1="96" x2="660" y2="116"/></g>
       </svg></div>
-            <div class="howto"><b>Mode d'emploi</b>D-pad : choisir · A / B : changer la valeur · L1 / L2 : pages · START : jouer aux touches.</div>
+            <div class="howto"><b data-t="howto_title">Mode d'emploi</b><span data-t="howto">D-pad : choisir · A / B : changer la valeur · L1 / L2 : pages · START : jouer aux touches.</span></div>
           </div></div>
 
           <div class="poster"><div class="in">
-            <p class="kick">Au programme</p>
-            <h2>Plus fort que le jeu vidéo</h2>
+            <p class="kick" data-t="prog_kick">Au programme</p>
+            <h2 data-t="prog_title">Plus fort que le jeu vidéo</h2>
             <div class="big" id="n-all">0</div>
-            <p><b>instruments et ports</b> pour MPC / Force et console de poche. Certains sont prêts, d'autres encore sur l'établi.</p>
-            <a class="go" href="#catalogue">Voir le catalogue ★</a>
+            <p><b data-t="prog_b">instruments et ports</b> <span data-t="prog_text">pour MPC / Force et console de poche. Certains sont prêts, d'autres encore sur l'établi.</span></p>
+            <a class="go" href="#catalogue" data-t="go_text">Voir le catalogue ★</a>
           </div></div>
         </div>
       </div>
@@ -227,7 +227,7 @@
 
     <div class="cab" id="catalogue">
       <div class="cab-in">
-        <div class="plate"><h3>Le catalogue</h3><p>Mes instruments, inspirés de grands classiques. Les vignettes sont des illustrations des interfaces, pas des captures d'écran.</p></div>
+        <div class="plate"><h3 data-t="cat_title">Le catalogue</h3><p data-t="cat_text">Mes instruments, inspirés de grands classiques. Les vignettes sont des illustrations des interfaces, pas des captures d'écran.</p></div>
         <div class="toggles" id="filters">
           <button class="tog on" data-f="all"><i></i>Tout</button>
           <button class="tog" data-f="mpc"><i></i>MPC / Force</button>
@@ -241,7 +241,7 @@
 
     <div class="cab" id="ports">
       <div class="cab-in">
-        <div class="plate"><h3>Ports &amp; adaptations</h3><p>Des projets open source d'autres auteurs, adaptés pour la console ou la MPC. Chaque projet garde son auteur et sa licence.</p></div>
+        <div class="plate"><h3 data-t="ports_title">Ports &amp; adaptations</h3><p data-t="ports_text">Des projets open source d'autres auteurs, adaptés pour la console ou la MPC. Chaque projet garde son auteur et sa licence.</p></div>
         <div class="grid" id="grid-ports"></div>
       </div>
     </div>
@@ -250,18 +250,18 @@
 
     <div class="cab" id="infos">
       <div class="cab-in">
-        <div class="plate"><h3>Bon à savoir</h3><p>L'état de chaque projet est indiqué tel qu'il est aujourd'hui.</p></div>
+        <div class="plate"><h3 data-t="infos_title">Bon à savoir</h3><p data-t="infos_text">L'état de chaque projet est indiqué tel qu'il est aujourd'hui.</p></div>
         <div class="infos">
-          <div class="poster teal"><div class="in"><h4 style="color:#fff2d0">Sur MPC / Force</h4><p>Plugins ARM à copier sur le stockage de l'appareil. Sauvegarde ton projet avant d'installer : ce sont des logiciels communautaires.</p></div></div>
-          <div class="poster"><div class="in"><h4>Sur RG35XX H</h4><p>Ports natifs pour Knulli, à copier dans le dossier des ports. Pilotage à la manette, ou en MIDI avec un clavier.</p></div></div>
-          <div class="poster teal"><div class="in"><h4 style="color:#fff2d0">Versions</h4><p>Beaucoup d'instruments sont encore en développement. « À tester » signifie que la version n'a pas encore tourné sur l'appareil.</p></div></div>
+          <div class="poster teal"><div class="in"><h4 data-t="info1_t" style="color:#fff2d0">Sur MPC / Force</h4><p data-t="info1_p">Plugins ARM à copier sur le stockage de l'appareil. Sauvegarde ton projet avant d'installer : ce sont des logiciels communautaires.</p></div></div>
+          <div class="poster"><div class="in"><h4 data-t="info2_t">Sur RG35XX H</h4><p data-t="info2_p">Ports natifs pour Knulli, à copier dans le dossier des ports. Pilotage à la manette, ou en MIDI avec un clavier.</p></div></div>
+          <div class="poster teal"><div class="in"><h4 data-t="info3_t" style="color:#fff2d0">Versions</h4><p data-t="info3_p">Beaucoup d'instruments sont encore en développement. « À tester » signifie que la version n'a pas encore tourné sur l'appareil.</p></div></div>
         </div>
       </div>
     </div>
 
     <footer>
-      <div class="c">© 2026 onceanquagh · instruments numériques indépendants · tous droits réservés</div>
-      <p>Les noms de travail font référence aux instruments qui les ont inspirés. Ces projets sont indépendants et non affiliés aux fabricants cités ; toutes les marques appartiennent à leurs propriétaires respectifs. Les vignettes sont des illustrations.</p>
+      <div class="c" data-t="foot_c">© 2026 onceanquagh · instruments numériques indépendants · tous droits réservés</div>
+      <p data-t="foot_p">Les noms de travail font référence aux instruments qui les ont inspirés. Ces projets sont indépendants et non affiliés aux fabricants cités ; toutes les marques appartiennent à leurs propriétaires respectifs. Les vignettes sont des illustrations.</p>
     </footer>
   </div>
 </div>
@@ -355,6 +355,15 @@ function card(c){
 document.getElementById('grid-own').innerHTML=OWN.map(card).join('');
 document.getElementById('grid-ports').innerHTML=PORTS.map(card).join('');
 document.getElementById('n-all').textContent=OWN.length+PORTS.length;
+
+/* textes du site (modifiables depuis admin.html) */
+(function(){
+  var s=(window.PLUGINS||{}).site||{};
+  [].forEach.call(document.querySelectorAll('[data-t]'),function(e){
+    var v=s[e.getAttribute('data-t')];
+    if(v!=null&&v!=='') e.innerHTML=esc(v).replace(/\n/g,'<br>');
+  });
+})();
 
 /* médaillon : étoile à 18 pointes */
 (function(){
