@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GUÊP — synthé polyphonique inspiré de l’EDP Wasp pour MPC et Force · onceanquagh</title>
+<meta name="description" content="GUÊP : synthé polyphonique (1 à 8 voix) inspiré de l’EDP Wasp pour Akai MPC et Force. Enveloppes bouclables, HOLD, 100 sons.">
+<meta property="og:title" content="GUÊP — EDP Wasp polyphonique pour MPC et Force"><meta property="og:image" content="img/panel.jpg">
+<style>
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Light.ttf);font-weight:300}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Regular.ttf);font-weight:400}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-SemiBold.ttf);font-weight:600}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Bold.ttf);font-weight:700}
+:root{--bg:#121212;--panel:#1b1b1b;--line:#2c2c2c;--txt:#ececec;--mut:#9a9a9a;--hi:#f5c400}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 TW,'DejaVu Sans Condensed',system-ui,sans-serif}
+a{color:var(--hi)}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-top:5px solid var(--hi);padding:56px 0 24px}
+.logo{font-weight:700;font-size:clamp(64px,13vw,150px);line-height:1.1;letter-spacing:.04em;margin:0;color:var(--hi)}
+.tag{font-weight:600;font-size:clamp(19px,2.4vw,26px);margin:14px 0 4px}
+.by{color:var(--mut);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:var(--hi);color:#111;box-shadow:0 3px 0 #000}.btn.sec{border:1px solid #555;color:var(--txt)}
+.hero{margin:32px 0 0;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px #000a}.hero img,.hero video{display:block;width:100%;height:auto}
+.specs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;color:var(--mut);font-size:15px}.specs b{color:var(--txt);font-weight:600}
+section{padding:64px 0 8px}h2{font-weight:700;font-size:30px;margin:0 0 6px}
+h2 .bar{display:inline-block;background:var(--hi);color:#111;font-size:13px;letter-spacing:.08em;padding:2px 10px;vertical-align:middle;margin-right:12px;border-radius:2px}
+.lead{color:var(--mut);max-width:760px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 20px 16px}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.card h3:before{content:"";width:12px;height:4px;border-radius:2px;background:var(--hi);box-shadow:0 0 8px #f5c4008a}
+.card p{margin:0;color:#c9c9c9;font-size:15.5px}
+.shot{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 44px}.shot h3{margin:0 0 8px;font-size:22px}.shot p{margin:0 0 10px;color:#c9c9c9;max-width:760px}
+figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}figure img{display:block;width:100%;height:auto}
+.pre{display:flex;flex-wrap:wrap;gap:8px}.pre span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14.5px}.pre span b{color:var(--hi);font-weight:700;margin-left:6px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:820px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px 14px 64px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:32px;border-radius:5px;background:var(--hi);color:#111;font-weight:700;display:grid;place-items:center}
+code{background:#262626;border-radius:4px;padding:1px 6px;font-size:.92em}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media (max-width:760px){header{padding-top:36px}}
+</style></head><body>
+<header><div class="wrap">
+<h1 class="logo">GUÊP</h1>
+<p class="tag">Synthé polyphonique inspiré de l’EDP Wasp — pour Akai MPC et Force</p>
+<div class="by">onceanquagh · plugin VST2 · 1 à 8 voix · enveloppes bouclables</div>
+<div class="cta">
+<a class="btn main" href="guep-1.0.0-mpc.zip" download>Télécharger GUÊP 1.0</a>
+<a class="btn sec" href="GUEP-manuel.pdf">Manuel (PDF, FR)</a>
+<a class="btn sec" href="#installer">Installer</a></div>
+<div class="hero"><img src="img/panel.jpg" alt="La page Oscillateurs de GUÊP sur l’écran de la MPC : titre jaune, formes d’onde, huit potards" width="1280" height="628"></div>
+<div class="specs"><span><b>1 à 8</b> voix</span><span><b>2</b> oscillateurs</span><span>filtre <b>LP · BP · HP</b></span><span><b>2</b> enveloppes bouclables</span><span><b>HOLD</b></span><span><b>100</b> sons</span><span><b>4</b> pages de <b>8</b> potards</span></div>
+</div></header>
+<main class="wrap">
+<section><h2><span class="bar">SON</span>Ce qu’il y a dedans</h2>
+<p class="lead">GUÊP reprend le schéma de l’EDP Wasp — deux oscillateurs, un filtre, deux enveloppes dont une qui contrôle le filtre, un LFO — et le rend polyphonique. Ce n’est pas une copie de la machine : c’est une interprétation, pensée pour jouer des accords sur une MPC.</p>
+<div class="grid"><div class="card"><h3>1 à 8 voix</h3><p>Un potard règle la polyphonie : de la voix unique (basses, leads) à huit voix pour les nappes.</p></div><div class="card"><h3>Deux oscillateurs</h3><p>Dent de scie ou impulsion avec largeur réglable, octave, et Tune de ±24 demi-tons sur l’oscillateur 2. Les formes d’onde se dessinent à l’écran et suivent le réglage.</p></div><div class="card"><h3>Filtre LP · BP · HP</h3><p>Coupure, résonance (Peak), action de l’enveloppe, suivi de clavier, Drive et vélocité vers la coupure.</p></div><div class="card"><h3>Deux enveloppes qui bouclent</h3><p>Release à 0 : l’enveloppe se répète, comme sur l’original. Amplitude et filtre (CONTROL) ont chacune leur boucle, et le bouton HOLD fait boucler les deux.</p></div><div class="card"><h3>LFO complet</h3><p>Sinus, triangle, dent de scie, carré, échantillonné. Vers la hauteur, le filtre et le volume, plus X-Mod et glide.</p></div><div class="card"><h3>100 sons d’usine</h3><p>Programmes natifs du SDK Akai : ils apparaissent directement dans le navigateur de la MPC et de la Force.</p></div></div></section>
+<section><h2><span class="bar">ÉCRAN</span>Quatre pages, huit potards</h2>
+<p class="lead">Chaque page a huit potards ou boutons, un dessin animé en haut, et les Q-Links suivent la page affichée.</p>
+<div class="shot"><figure><img src="img/osc.jpg" alt="Page Oscillateurs" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Oscillateurs</h3><p>Les deux ondes sont dessinées et changent avec la largeur d’impulsion et le Tune ; les huit pastilles montrent combien de voix sont actives.</p></div></div>
+<div class="shot"><figure><img src="img/mods.jpg" alt="Page Modulation" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Modulation</h3><p>Forme et vitesse du LFO, ses trois destinations, X-Mod, glide et le délai de l’enveloppe CONTROL.</p></div></div>
+<div class="shot"><figure><img src="img/filter.jpg" alt="Page Filtre" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Filtre</h3><p>Passe-bas, passe-bande ou passe-haut, avec la courbe qui suit la coupure et la résonance.</p></div></div>
+<div class="shot"><figure><img src="img/env.jpg" alt="Page Enveloppes" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Enveloppes</h3><p>Les deux enveloppes sont superposées : amplitude en jaune, CONTROL en blanc. Release à 0 = la boucle ; les repères « VCA LOOP » et « HOLD » s’allument.</p></div></div>
+</section>
+<section><h2><span class="bar">SONS</span>100 presets</h2>
+<p class="lead">Rangés par familles. Ils sont enregistrés comme programmes du plugin, donc visibles dans le navigateur de sons de la machine.</p>
+<div class="pre"><span>Origine<b>8</b></span><span>Basses<b>15</b></span><span>Leads<b>14</b></span><span>Nappes<b>14</b></span><span>Plucks, claviers<b>14</b></span><span>Drones<b>10</b></span><span>Percussions<b>4</b></span><span>Effets, bruits<b>9</b></span><span>Boucles, Hold<b>12</b></span></div></section>
+<section id="installer"><h2><span class="bar">INSTALLER</span>En quatre étapes</h2>
+<p class="lead">Pour les MPC et Force autonomes (MPC OS 3.10.1 ou plus récent).</p>
+<ol class="steps">
+<li>Dans <i>Preferences → Enhancements (Beta)</i>, active <b>Enable Enhancements</b> puis <b>External Plugin Support</b>.</li>
+<li>Télécharge <a href="guep-1.0.0-mpc.zip" download>guep-1.0.0-mpc.zip</a> et dézippe-le.</li>
+<li>Copie le dossier <code>onceanquagh - VST - GUEP</code> dans un dossier nommé exactement <code>VST2 Plugins</code>, à la racine d’une clé USB, d’une carte SD ou du disque interne.</li>
+<li>Redémarre la machine : GUÊP apparaît dans <i>External Plugins</i>. Charge-le sur une piste comme n’importe quel instrument.</li></ol>
+<p class="lead" style="margin-top:18px">Cette version n’a pas encore été testée sur du matériel réel. Tout est expliqué dans le <a href="GUEP-manuel.pdf">manuel</a>.</p></section>
+</main>
+<footer><div class="wrap">GUÊP 1.0 · par <b style="color:#ddd">onceanquagh</b> · décembre 2026<br>
+Construit avec le MPC Plugin SDK d’inMusic. Police Titillium Web (licence SIL OFL, voir <code>fonts/</code>).<br>
+Projet indépendant inspiré de l’EDP Wasp ; sans affiliation avec un fabricant. MPC et Force sont des marques d’inMusic.</div></footer>
+</body></html>
