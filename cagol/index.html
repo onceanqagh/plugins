@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAGOL ESPANTEUR — synthé semi-modulaire pour MPC, Force et RG35XX H · onceanquagh</title>
+<meta name="description" content="CAGOL ESPANTEUR : synthé semi-modulaire inspiré du Kobol Expander pour Akai MPC, Force et console RG35XX H. Matrice de câblage tactile, 100 sons, 400 emplacements sur console.">
+<meta property="og:title" content="CAGOL ESPANTEUR — synthé semi-modulaire"><meta property="og:image" content="img/panel.jpg">
+<style>
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Light.ttf);font-weight:300}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Regular.ttf);font-weight:400}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-SemiBold.ttf);font-weight:600}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Bold.ttf);font-weight:700}
+:root{--bg:#121212;--panel:#1b1b1b;--line:#2c2c2c;--txt:#ececec;--mut:#9a9a9a;--hi:#f4f4f4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 TW,'DejaVu Sans Condensed',system-ui,sans-serif}
+a{color:var(--hi)}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-top:5px solid var(--hi);padding:56px 0 24px}
+.logo{font-weight:300;font-size:clamp(48px,9.5vw,112px);line-height:1;letter-spacing:.12em;margin:0;-webkit-text-stroke:1.5px #ddd;color:transparent}
+.tag{font-weight:600;font-size:clamp(19px,2.4vw,26px);margin:14px 0 4px}
+.by{color:var(--mut);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:#f4f4f4;color:#111;box-shadow:0 3px 0 #000}.btn.sec{border:1px solid #555;color:var(--txt)}
+.hero{margin:32px 0 0;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px #000a}.hero img{display:block;width:100%;height:auto}
+.specs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;color:var(--mut);font-size:15px}.specs b{color:var(--txt);font-weight:600}
+section{padding:64px 0 8px}h2{font-weight:700;font-size:30px;margin:0 0 6px}
+h2 .bar{display:inline-block;background:#d2d2d2;color:#111;font-size:13px;letter-spacing:.08em;padding:2px 10px;vertical-align:middle;margin-right:12px;border-radius:2px}
+.lead{color:var(--mut);max-width:760px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 20px 16px}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.card h3:before{content:"";width:12px;height:4px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff8}
+.card p{margin:0;color:#c9c9c9;font-size:15.5px}
+.shot{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;margin:0 0 44px}.shot.rev{grid-template-columns:1fr 1.35fr}.shot.rev figure{order:2}
+figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}figure img{display:block;width:100%;height:auto}
+.shot.wide{grid-template-columns:1fr;gap:14px}.shot.wide figure{order:0}.shot h3{margin:0 0 8px;font-size:22px}.shot p{margin:0 0 10px;color:#c9c9c9}
+.pre{display:flex;flex-wrap:wrap;gap:8px}.pre span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14.5px}.pre span b{color:#fff;font-weight:700;margin-left:6px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:820px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px 14px 64px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:32px;border-radius:5px;background:#f4f4f4;color:#111;font-weight:700;display:grid;place-items:center}
+code{background:#262626;border-radius:4px;padding:1px 6px;font-size:.92em}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media (max-width:760px){.shot,.shot.rev{grid-template-columns:1fr}.shot.rev figure{order:0}header{padding-top:36px}}
+
+audio{width:100%;margin:6px 0 0}.player{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px}.player b{display:block;margin-bottom:4px;font-size:18px}.player small{color:var(--mut)}
+video{display:block;width:100%;border-radius:8px;border:1px solid var(--line);background:#000}
+.shot.half{grid-template-columns:1fr 1fr}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 28px}@media(max-width:760px){.two,.shot.half{grid-template-columns:1fr}}
+table.k{border-collapse:collapse;width:100%;font-size:15.5px;max-width:860px}table.k td,table.k th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}table.k th{color:var(--mut);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}table.k td:first-child{white-space:nowrap;font-weight:600;color:#fff}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<h1 class="logo">CAGOL ESPANTEUR</h1>
+<p class="tag">Synthé semi-modulaire pour Akai MPC, Force et console RG35XX H</p>
+<div class="by">onceanquagh · plugin VST2 et application Knulli · inspiré du Kobol Expander</div>
+<div class="cta">
+<a class="btn main" href="cagol-espanteur-1.0.0-mpc.zip" download>Télécharger pour MPC et Force</a>
+<a class="btn sec" href="cagol-espanteur-rg35xxh.zip" download>Version RG35XX H</a>
+<a class="btn sec" href="CAGOL-ESPANTEUR-manuel.pdf">Manuel (PDF, FR)</a>
+</div>
+<div class="hero"><img src="img/panel.jpg" alt="Le panneau de CAGOL ESPANTEUR sur l'écran de la MPC : potards à repère blanc, six interrupteurs, logo onceanquagh" width="1280" height="628"></div>
+<div class="specs">
+<span><b>2</b> oscillateurs</span><span><b>matrice</b> 16 entrées × 10 sources</span><span>filtre <b>24 dB</b></span><span><b>2</b> enveloppes ADS</span><span>Voltage Processor</span><span><b>100</b> sons · <b>400</b> slots sur console</span>
+</div>
+</div>
+</header>
+<main class="wrap">
+<section>
+<h2><span class="bar">SON</span>Ce qu'il y a dedans</h2>
+<p class="lead">Une voix monophonique, comme sur l'original : deux oscillateurs, un filtre, un ampli, deux enveloppes, un LFO, un petit processeur de tension et du bruit. Tout est câblé de façon normale, et tout se reroute depuis une matrice à l'écran.</p>
+<div class="grid">
+<div class="card"><h3>Deux oscillateurs</h3><p>Six formes en continu : triangle, dents de scie, carré, impulsions. Sync dur, battement fin avec Beat, largeur d'impulsion modulée par le LFO ou l'enveloppe.</p></div>
+<div class="card"><h3>Matrice de câblage</h3><p>16 entrées, 10 sources, une grille tactile à la place des câbles. La ligne OFF garde le câblage d'origine ; une pastille reroute l'entrée.</p></div>
+<div class="card"><h3>Filtre 24 dB</h3><p>Passe-bas en deux étages avec résonance qui s'auto-oscille, suivi du clavier de 0 à 2 volts par octave et action de l'enveloppe ADS 2.</p></div>
+<div class="card"><h3>Voltage Processor</h3><p>Un mélangeur-amplificateur de tension avec sortie inversée : retourner une enveloppe, doser le LFO, faire plonger la hauteur d'une grosse caisse.</p></div>
+<div class="card"><h3>Deux enveloppes</h3><p>ADS 1 sur le volume, ADS 2 sur le filtre et la largeur d'impulsion. Decay coupé pour des notes qui tiennent, relâchement par le decay sinon.</p></div>
+<div class="card"><h3>LFO, bruit, jeu</h3><p>LFO de 0,001 à 100 Hz en triangle ou carré, bruit blanc ou rose, voix legato, pitch bend ±2 demi-tons, molette sur le LFO.</p></div>
+</div>
+</section>
+<section>
+<h2><span class="bar">ÉCRAN</span>Trois pages de potards, une matrice</h2>
+<p class="lead">Huit potards par page, à repère blanc, noir et blanc, et les six interrupteurs toujours affichés au milieu. Les potards suivent les Q-Links : les quatre du haut sur Q13 à 16, les quatre du bas sur Q9 à 12.</p>
+<div class="shot wide"><figure style="max-width:880px"><img src="img/vco.jpg" alt="Page 1 : VCO" loading="lazy" width="1280" height="628"></figure><div><h3>Page 1 · VCO</h3><p>Tune, fréquence, forme et volume du VCO 1 en haut ; Beat, fréquence, forme et volume du VCO 2 en bas ; entre les deux, VCO1 Mod, Sync, PWM, forme du LFO, bruit et Decay.</p></div></div>
+<div class="shot wide"><figure style="max-width:880px"><img src="img/ads.jpg" alt="Page 3 : ADS" loading="lazy" width="1280" height="628"></figure><div><h3>Page 3 · ADS</h3><p>L'enveloppe 1 en haut avec le volume, l'enveloppe 2 en bas avec le niveau de bruit.</p></div></div>
+<div class="shot wide"><figure style="max-width:880px"><img src="img/matrix.jpg" alt="La matrice de câblage" loading="lazy" width="1280" height="628"></figure><div><h3>La matrice</h3><p>En colonne, les entrées ; en ligne, les sources. Ici le patch « Modem » : VP Out sur les deux fréquences, ADS 2 sur VP In2. Un seul toucher branche ou débranche.</p></div></div>
+</section>
+<section>
+<h2><span class="bar">SONS</span>100 sons d'usine</h2>
+<p class="lead">Rangés par famille grâce au préfixe du nom, avec un patch conventionnel Init pour partir de zéro.</p>
+<div class="pre"><span>Init<b>1</b></span><span>Basses<b>16</b></span><span>Leads<b>15</b></span><span>Nappes<b>15</b></span><span>Pluck<b>12</b></span><span>Percussions<b>14</b></span><span>Effets<b>14</b></span><span>Séquences par LFO<b>9</b></span><span>Drones<b>4</b></span></div>
+</section>
+<section>
+<h2><span class="bar">CONSOLE</span>RG35XX H sous Knulli</h2>
+<p class="lead">La même interface existe en application native pour la console Anbernic RG35XX H : même moteur, mêmes pages, 400 emplacements de presets nommables, un clavier MIDI USB reconnu tout seul.</p>
+<div class="two"><figure><img src="img/rg-vco.jpg" alt="Page VCO sur la console" loading="lazy" width="960" height="720"></figure><figure><img src="img/rg-matrice.jpg" alt="Matrice sur la console" loading="lazy" width="960" height="720"></figure></div>
+<div class="two"><figure><img src="img/rg-presets.jpg" alt="Navigateur de presets" loading="lazy" width="960" height="720"></figure><figure><img src="img/rg-jeu.jpg" alt="Mode jeu en gamme" loading="lazy" width="960" height="720"></figure></div>
+<table class="k"><tr><th>Commande</th><th>Action</th></tr>
+<tr><td>L1 / R1</td><td>Page précédente / suivante</td></tr>
+<tr><td>L2 / R2</td><td>Preset précédent / suivant</td></tr>
+<tr><td>F</td><td>Menu système : CC MIDI, réassignation des boutons, presets, quitter</td></tr>
+<tr><td>SELECT + Y</td><td>Mode jeu en gamme</td></tr>
+<tr><td>Matrice</td><td>Croix ou stick droit pour se déplacer, clic du stick pour relier</td></tr>
+<tr><td>Presets</td><td>X maintenu : écoute sans toucher au patch en cours · Y : sauver · B : renommer</td></tr></table>
+</section>
+<section id="installer">
+<h2><span class="bar">INSTALLER</span>Sur MPC et Force</h2>
+<p class="lead">Pour les MPC et Force autonomes (MPC OS 3.10.1 ou plus récent).</p>
+<ol class="steps">
+<li>Dans <i>Preferences → Enhancements (Beta)</i>, active <b>Enable Enhancements</b> puis <b>External Plugin Support</b>.</li>
+<li>Télécharge <a href="cagol-espanteur-1.0.0-mpc.zip" download>cagol-espanteur-1.0.0-mpc.zip</a> et dézippe-le.</li>
+<li>Copie le dossier <code>onceanquagh - VST - CAGOL ESPANTEUR</code> dans un dossier nommé exactement <code>VST2 Plugins</code>, à la racine d'une clé USB, d'une carte SD ou du disque interne.</li>
+<li>Redémarre la machine : CAGOL ESPANTEUR apparaît dans <i>External Plugins</i>. Charge-le sur une piste comme n'importe quel instrument.</li></ol>
+<p class="lead" style="margin-top:18px">Sur la console : dézippe <a href="cagol-espanteur-rg35xxh.zip" download>cagol-espanteur-rg35xxh.zip</a> et copie le fichier <code>.sh</code> avec le dossier <code>CAGOL</code> dans <code>/userdata/roms/ports/</code>. Cette version n'a pas encore été testée sur du matériel réel. Tout est expliqué dans le <a href="CAGOL-ESPANTEUR-manuel.pdf">manuel</a>.</p></section>
+</main>
+<footer><div class="wrap">CAGOL ESPANTEUR 1.0 · par <b style="color:#ddd">onceanquagh</b> · décembre 2026<br>
+Projet indépendant inspiré de la disposition du Kobol Expander (RSF), sans affiliation avec un fabricant. MPC et Force sont des marques d'inMusic. Construit avec le MPC Plugin SDK d'inMusic. Police Titillium Web sous licence SIL OFL (<code>fonts/</code>).</div></footer>
+</body></html>
