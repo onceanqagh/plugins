@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fournaiz — polysynthé 4 voix pour MPC, Force, Knulli et Trimui</title>
+<meta name="claude:search" content="Site de présentation de Fournaiz, un polysynthé 4 voix avec séquenceur 64 pas, en plugin pour Akai MPC et Force et en application pour consoles Knulli et Trimui Brick Pro. Parcourir l'interface, la modulation, les presets et l'installation. Thème sombre, accents orange.">
+<style>
+:root{--bg:#0f0f11;--panel:#18181b;--line:#2a2a30;--ink:#ece6da;--dim:#9a968e;--acc:#ff9628;--red:#d63a30;--blue:#3a76e2;--vio:#a04ace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:"Arial Narrow","Liberation Sans Narrow",system-ui,sans-serif;letter-spacing:.01em;line-height:1.15}
+h2{font-size:clamp(28px,4.5vw,42px);margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:#0f0f11ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav b{font-family:"Arial Narrow",system-ui,sans-serif;font-size:20px;margin-right:auto;letter-spacing:.04em}
+nav a{color:var(--dim);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--ink)}
+.hero{padding:70px 0 40px;text-align:center}
+.hero img.logo{width:min(560px,86%);height:auto}
+.hero p.lead{font-size:clamp(18px,2.6vw,24px);color:var(--acc);margin:20px 0 6px}
+.hero p.sub{color:var(--dim);margin:0 auto;max-width:640px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:28px 0 36px}
+.badges span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 16px;font-size:14px}
+</style>
+<nav><div class="wrap"><b>FOURNAIZ</b><a href="#interface">Interface</a><a href="#modulation">Modulation</a><a href="#sequenceur">Séquenceur</a><a href="#presets">Presets</a><a href="#console">Console</a><a href="#telecharger">Télécharger</a><a href="#install">Installation</a></div></nav>
+<header class="hero"><div class="wrap">
+<img class="logo" src="logo.png" alt="fournaiz">
+<p class="lead">Polysynthé 4 voix, séquenceur 64 pas</p>
+<p class="sub">Un synthé au caractère de la famille Sequential Fourm : deux oscillateurs par voix, un bus de modulation à trois couleurs et un séquenceur de 64 pas. Sur MPC, Force, RG35XX H et Trimui Brick Pro.</p>
+<div class="badges"><span>MPC / Force</span><span>Knulli · RG35XX H</span><span>Trimui Brick Pro</span><span>100 presets</span><span>65 gammes</span></div>
+</div></header>
+
+<style>
+section{padding:56px 0;border-top:1px solid var(--line)}
+section p{color:#cfc9bd;max-width:760px}
+.shot{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;margin:22px 0 8px}
+.cap{color:var(--dim);font-size:14px;margin:0}
+</style>
+
+<section id="interface"><div class="wrap">
+<h2>Une interface complète</h2>
+<p>Deux oscillateurs, un mixer avec bruit blanc, rose ou violet et feedback, un filtre à résonance avec Bass Comp, deux enveloppes, un LFO à formes cumulables, unisson jusqu'à 4 voix, glide, arpégiateur et une gamme choisie parmi 65.</p>
+<img class="shot" src="interface.png" alt="Interface de Fournaiz sur l'écran tactile MPC / Force" loading="lazy">
+<p class="cap">L'interface tactile du plugin MPC / Force.</p>
+</div></section>
+
+<style>
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.tri div{background:var(--panel);border:1px solid var(--line);border-left-width:6px;border-radius:8px;padding:16px 18px}
+.tri h3{margin:0 0 6px;font-size:24px}
+.tri p{margin:0;font-size:15px;color:var(--dim)}
+</style>
+<section id="modulation"><div class="wrap">
+<h2>Une modulation à trois couleurs</h2>
+<p>Trois sources (enveloppe de filtre, oscillateur B, LFO) et huit destinations. Chaque destination se règle d'un seul bouton à quatre positions : éteint, ou l'une des trois couleurs. L'aftertouch polyphonique ajoute six cibles de plus.</p>
+<div class="tri">
+<div style="border-left-color:var(--red)"><h3 style="color:var(--red)">Direct</h3><p>La modulation agit en permanence, à la quantité réglée.</p></div>
+<div style="border-left-color:var(--blue)"><h3 style="color:var(--blue)">Wheel</h3><p>Elle est dosée par la mollette de modulation.</p></div>
+<div style="border-left-color:var(--vio)"><h3 style="color:var(--vio)">Both</h3><p>Direct et Wheel ensemble.</p></div>
+</div>
+</div></section>
+
+<section id="sequenceur"><div class="wrap">
+<h2>Séquenceur 64 pas</h2>
+<p>Chaque pas porte une note, un silence ou une liaison, un glide et une valeur de modulation. Il suit le transport de la MPC et son tempo, ou tourne seul. Longueur de 1 à 64 pas, quatre modes de lecture, quatre divisions, durée de note réglable.</p>
+<img class="shot" src="seq.png" alt="Page du séquenceur 64 pas" loading="lazy">
+<p class="cap">Les pas 1 à 32 ; une seconde page porte les pas 33 à 64.</p>
+</div></section>
+
+<style>
+table{border-collapse:collapse;width:100%;max-width:760px;margin-top:18px;font-size:15px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600}
+td:nth-child(2){font-variant-numeric:tabular-nums;color:var(--acc)}
+</style>
+<section id="presets"><div class="wrap">
+<h2>100 presets, rangés par dossiers</h2>
+<p>Sur MPC et Force, les sons d'usine sont des fichiers de presets classés dans le navigateur par famille. Le n°0, Init Saw, est le son par défaut. Les presets Tunings exploitent les gammes alternatives (Werckmeister, mésotonique, 19, 24 et 31 notes par octave…).</p>
+<table><thead><tr><th>Dossier</th><th>Nb</th><th>Exemples</th></tr></thead><tbody>
+<tr><td>Bass</td><td>16</td><td>Fat Moog Bass, Reso Bass, Sub Thump</td></tr>
+<tr><td>Leads</td><td>14</td><td>Sync Lead, PWM Lead, Screamer</td></tr>
+<tr><td>Pads</td><td>14</td><td>Warm Pad, Dream Pad, Evolving PW</td></tr>
+<tr><td>Keys</td><td>8</td><td>E Piano Saw, Clav, Vibes</td></tr>
+<tr><td>Plucks</td><td>6</td><td>Pluck, Marimba Ish, Kalimba</td></tr>
+<tr><td>Brass</td><td>5</td><td>Prophet Brass, Horn Stab, Fanfare</td></tr>
+<tr><td>Strings</td><td>5</td><td>Strings Ens, Slow Strings, Cello Ish</td></tr>
+<tr><td>FX</td><td>10</td><td>Laser, Riser, Rain Noise</td></tr>
+<tr><td>Aftertouch</td><td>7</td><td>AT Filter Lead, AT Vibrato</td></tr>
+<tr><td>Tunings</td><td>14</td><td>Werckmeister, 19 TET Lead, Shruti Drone</td></tr>
+</tbody></table>
+</div></section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.three figure{margin:0}
+.three img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);display:block}
+.three figcaption{color:var(--dim);font-size:14px;margin-top:8px}
+</style>
+<section id="console"><div class="wrap">
+<h2>Aussi dans la poche</h2>
+<p>Le même moteur sonore existe en application pour la RG35XX H sous Knulli et pour la Trimui Brick Pro. L'interface à potards se pilote à la croix et aux boutons ; un clavier USB-MIDI branché est détecté automatiquement. L'application offre 100 presets et 16 emplacements pour les vôtres.</p>
+<div class="three">
+<figure><img src="c03.png" alt="Page de modulation de l'application console" loading="lazy"><figcaption>Potards et modulation colorée</figcaption></figure>
+<figure><img src="c06.png" alt="Page séquenceur de l'application console" loading="lazy"><figcaption>Séquenceur 64 pas, 16 pas par page</figcaption></figure>
+<figure><img src="c10.png" alt="Liste des presets de l'application console" loading="lazy"><figcaption>Presets d'usine et slots utilisateur</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.dl a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.dl a:hover{border-color:var(--acc)}
+.dl b{display:block;font-size:20px;color:var(--acc);margin-bottom:4px}
+.dl span{color:var(--dim);font-size:14px}
+</style>
+<section id="telecharger"><div class="wrap">
+<h2>Télécharger</h2>
+<div class="dl">
+<a href="downloads/fournaiz-1.0.0-mpc.zip" download><b>Plugin MPC / Force</b><span>VST2 avec 100 presets (.zip)</span></a>
+<a href="downloads/fournaiz-knulli-rg35xxh.zip" download><b>Knulli · RG35XX H</b><span>Application console (.zip)</span></a>
+<a href="downloads/fournaiz-trimui-brickpro.zip" download><b>Trimui Brick Pro</b><span>Application console (.zip)</span></a>
+<a href="downloads/Fournaiz_manuel.pdf"><b>Manuel PDF</b><span>9 pages, en français</span></a>
+</div>
+</div></section>
+
+<style>
+ol.steps{max-width:760px;padding-left:22px;color:#cfc9bd}
+ol.steps li{margin:8px 0}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--dim);text-align:center;font-size:14px}
+</style>
+<section id="install"><div class="wrap">
+<h2>Installation</h2>
+<h3>MPC / Force</h3>
+<ol class="steps"><li>Copier le dossier <b>onceanquagh - VST - Fournaiz</b> dans le dossier <b>VST2 Plugins</b> du disque de la machine.</li><li>Sur MPC OS 3.10.1 ou plus récent, activer <i>Preferences › Enhancements</i>.</li><li>Charger Fournaiz depuis le navigateur, rubrique External Plugins.</li></ol>
+<h3>Knulli (RG35XX H) et Trimui Brick Pro</h3>
+<ol class="steps"><li>Dézipper l'archive de la console à la racine de la carte.</li><li>Knulli : le port apparaît dans PORTS après mise à jour de la liste des jeux. Trimui : dossier Apps (OS d'origine) ou Tools (NextUI).</li><li>Au premier lancement, un assistant apprend vos boutons.</li></ol>
+</div></section>
+<footer>Fournaiz · onceanquagh</footer>
+
+</body>
+</html>
