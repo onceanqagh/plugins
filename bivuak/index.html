@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>б и в у а к — synthé duophonique pour MPC et Force · onceanquagh</title>
+<meta name="description" content="B I V U A K (б и в у а к), A RUSSIAN DUOPHONIK : synthé duophonique inspiré du Polivoks pour Akai MPC et Force. 128 sons, enveloppes Auto.">
+<meta property="og:title" content="б и в у а к — A RUSSIAN DUOPHONIK"><meta property="og:image" content="img/panel.jpg">
+<style>
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Light.ttf);font-weight:300}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Regular.ttf);font-weight:400}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-SemiBold.ttf);font-weight:600}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Bold.ttf);font-weight:700}
+:root{--bg:#121212;--panel:#1b1b1b;--line:#2c2c2c;--txt:#ececec;--mut:#9a9a9a;--hi:#f4f4f4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 TW,'DejaVu Sans Condensed',system-ui,sans-serif}
+a{color:var(--hi)}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-top:5px solid var(--hi);padding:56px 0 24px}
+.logo{font-weight:300;font-size:clamp(48px,9.5vw,112px);line-height:1;letter-spacing:.12em;margin:0;-webkit-text-stroke:1.5px #ddd;color:transparent}
+.tag{font-weight:600;font-size:clamp(19px,2.4vw,26px);margin:14px 0 4px}
+.by{color:var(--mut);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:#f4f4f4;color:#111;box-shadow:0 3px 0 #000}.btn.sec{border:1px solid #555;color:var(--txt)}
+.hero{margin:32px 0 0;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px #000a}.hero img{display:block;width:100%;height:auto}
+.specs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;color:var(--mut);font-size:15px}.specs b{color:var(--txt);font-weight:600}
+section{padding:64px 0 8px}h2{font-weight:700;font-size:30px;margin:0 0 6px}
+h2 .bar{display:inline-block;background:#d2d2d2;color:#111;font-size:13px;letter-spacing:.08em;padding:2px 10px;vertical-align:middle;margin-right:12px;border-radius:2px}
+.lead{color:var(--mut);max-width:760px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 20px 16px}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.card h3:before{content:"";width:12px;height:4px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff8}
+.card p{margin:0;color:#c9c9c9;font-size:15.5px}
+.shot{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;margin:0 0 44px}.shot.rev{grid-template-columns:1fr 1.35fr}.shot.rev figure{order:2}
+figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}figure img{display:block;width:100%;height:auto}
+.shot.wide{grid-template-columns:1fr;gap:14px}.shot.wide figure{order:0}.shot h3{margin:0 0 8px;font-size:22px}.shot p{margin:0 0 10px;color:#c9c9c9}
+.pre{display:flex;flex-wrap:wrap;gap:8px}.pre span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14.5px}.pre span b{color:#fff;font-weight:700;margin-left:6px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:820px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px 14px 64px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:32px;border-radius:5px;background:#f4f4f4;color:#111;font-weight:700;display:grid;place-items:center}
+code{background:#262626;border-radius:4px;padding:1px 6px;font-size:.92em}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media (max-width:760px){.shot,.shot.rev{grid-template-columns:1fr}.shot.rev figure{order:0}header{padding-top:36px}}
+</style></head><body>
+<header><div class="wrap">
+<h1 class="logo">б и в у а к</h1>
+<p class="tag">A RUSSIAN DUOPHONIK — synthé duophonique pour Akai MPC et Force</p>
+<div class="by">onceanquagh · plugin VST2 · inspiré du Polivoks soviétique</div>
+<div class="cta">
+<a class="btn main" href="bivuak-1.1.1-mpc.zip" download>Télécharger B I V U A K 1.1</a>
+<a class="btn sec" href="BIVUAK-manuel.pdf">Manuel (PDF, FR)</a>
+<a class="btn sec" href="bivuak-rg35xx-1.0.7.zip" download>Version RG35XX H</a>
+<a class="btn sec" href="#installer">Installer</a></div>
+<div class="hero"><img src="img/panel.jpg" alt="Le panneau de б и в у а к sur l'écran de la MPC : neuf plaques noires, potards à repère blanc, plaque de marque claire" width="1280" height="628"></div>
+<div class="specs"><span><b>2</b> oscillateurs</span><span><b>duophonie</b> : une note par oscillateur</span><span>filtre <b>24 dB</b> LP ou BP</span><span>enveloppes <b>Auto</b></span><span><b>X-Mod</b></span><span><b>128</b> sons</span></div>
+</div></header>
+<main class="wrap">
+<section><h2><span class="bar">SON</span>Ce qu'il y a dedans</h2>
+<p class="lead">Un synthé à une seule voix partagée, comme l'original : deux oscillateurs, un mélangeur, un filtre et une enveloppe d'amplitude. La dernière note tenue joue l'oscillateur 1, la précédente joue l'oscillateur 2.</p>
+<div class="grid">
+<div class="card"><h3>Duophonie</h3><p>Deux notes à la fois, chacune sur son oscillateur. En mode 1 voix, les deux oscillateurs suivent la dernière note pour un son plus épais.</p></div>
+<div class="card"><h3>Deux oscillateurs</h3><p>Triangle, dent de scie, carré, sinus ; de 32' à 2'. Désaccord de ±12 demi-tons, bruit blanc, Drive saturé avant le filtre.</p></div>
+<div class="card"><h3>X-Mod</h3><p>L'oscillateur 2 module en fréquence l'oscillateur 1 : cloches, métal, timbres qui mordent.</p></div>
+<div class="card"><h3>Filtre 24 dB</h3><p>Passe-bas en deux étages de 12 dB, ou passe-bande, avec résonance et enveloppe dédiée.</p></div>
+<div class="card"><h3>Enveloppes Auto</h3><p>Chaque ADSR peut se redéclencher tant que la touche est tenue : des motifs rythmiques avec une seule note.</p></div>
+<div class="card"><h3>LFO et molette</h3><p>Quatre formes, vers les deux oscillateurs, le filtre et le volume. Vibrato à la molette, pitch bend réglable, glide.</p></div>
+</div></section>
+<section><h2><span class="bar">ÉCRAN</span>Un vrai panneau de façade</h2>
+<p class="lead">Un seul écran tactile, neuf plaques à vis comme sur un instrument soviétique, noir et blanc, légendes en anglais et en russe. Les 16 Q-Links suivent les quatre plaques les plus jouées.</p>
+<div class="shot wide"><figure><img src="img/osc.jpg" alt="Modulateur, master, oscillateurs I et II, mixer" loading="lazy" width="1280" height="318"></figure>
+<div><h3>Source et mélange</h3><p>Modulateur, master, deux oscillateurs et mixer. Les formes d'onde se choisissent sur des boutons légendés.</p></div></div>
+<div class="shot wide"><figure style="max-width:760px"><img src="img/filter.jpg" alt="Filtre et enveloppes de filtre et d'amplitude" loading="lazy" width="1148" height="465"></figure>
+<div><h3>Filtre et enveloppes</h3><p>Coupure, résonance, action de l'enveloppe et du LFO ; deux ADSR en faders verticaux avec leur valeur au-dessus ou en dessous.</p></div></div>
+<div class="shot"><figure><img src="img/modes.jpg" alt="Plaque des modes et plaque de marque" loading="lazy" width="510" height="310"></figure>
+<div><h3>Modes et plaque de marque</h3><p>Type de filtre, modes Auto des deux enveloppes, tremolo. Et la plaque claire « б и в у а к », avec son clavier et le logo onceanquagh.</p></div></div>
+</section>
+<section><h2><span class="bar">SONS</span>128 presets</h2>
+<p class="lead">Rangés par familles grâce au préfixe du nom. Les huit premiers sont ceux de la version 1.0.</p>
+<div class="pre"><span>Origine<b>8</b></span><span>Basses<b>16</b></span><span>Leads<b>16</b></span><span>Nappes<b>14</b></span><span>Cordes, cuivres<b>10</b></span><span>Claviers, plucks<b>14</b></span><span>Auto-trigger<b>12</b></span><span>Effets, bruits<b>12</b></span><span>Drones<b>8</b></span><span>Esprit Moog<b>10</b></span><span>Percussions<b>8</b></span></div></section>
+<section id="installer"><h2><span class="bar">INSTALLER</span>En quatre étapes</h2>
+<p class="lead">Pour les MPC et Force autonomes (MPC OS 3.10.1 ou plus récent).</p>
+<ol class="steps">
+<li>Dans <i>Preferences → Enhancements (Beta)</i>, active <b>Enable Enhancements</b> puis <b>External Plugin Support</b>.</li>
+<li>Télécharge <a href="bivuak-1.1.1-mpc.zip" download>bivuak-1.1.1-mpc.zip</a> et dézippe-le.</li>
+<li>Copie le dossier <code>onceanquagh - VST - B I V U A K</code> dans un dossier nommé exactement <code>VST2 Plugins</code>, à la racine d'une clé USB, d'une carte SD ou du disque interne.</li>
+<li>Redémarre la machine : б и в у а к apparaît dans <i>External Plugins</i>. Charge-le sur une piste comme n'importe quel instrument.</li></ol>
+<p class="lead" style="margin-top:18px">Pas de MPC Sample : c'est un instrument. Cette version n'a pas encore été testée sur du matériel réel. Tout est expliqué dans le <a href="BIVUAK-manuel.pdf">manuel</a>.</p></section>
+<section><h2><span class="bar">CONSOLE</span>RG35XX H</h2>
+<p class="lead">La même interface existe en application native pour la console Anbernic RG35XX H sous Knulli : panneau, page MIDI CC, 128 emplacements de presets nommables, menu global. <a href="bivuak-rg35xx-1.0.7.zip" download>Télécharger bivuak-rg35xx-1.0.7.zip</a>.</p></section>
+</main>
+<footer><div class="wrap">б и в у а к 1.1 · par <b style="color:#ddd">onceanquagh</b> · décembre 2026<br>
+Construit avec le MPC Plugin SDK d'inMusic. Police Titillium Web (licence SIL OFL, voir <code>fonts/</code>).<br>
+Projet indépendant inspiré de la disposition du Polivoks ; sans affiliation avec un fabricant. MPC et Force sont des marques d'inMusic.</div></footer>
+</body></html>
