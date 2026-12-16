@@ -1,0 +1,17 @@
+{
+  "name": "ULTRASYMPL",
+  "manufacturer": "onceanquagh",
+  "version": "1.1.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "OE86",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/ultrasympl-arm32.so",
+  "file64": "VST/ultrasympl-arm64.so",
+  "description": "ULTRASYMPL: 8-voice wave-morphing polysynth: two morphing wavetable oscillators with mutants (FM, sync, PWM, stack), fixed OSC3, ring, noise, two filters, 6 x 11 modulation matrix grid, 100 factory presets, delay and reverb.",
+  "author": "onceanquagh",
+  "url": "",
+  "license": "MIT"
+}
