@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOOD ON — synthé tri-timbral pour MPC et Force · onceanquagh</title>
+<meta name="description" content="MOOD ON : synthé tri-timbral inspiré du Moog One pour Akai MPC et Force. 3 timbres, séquenceur 64 pas, arpégiateur, 200 presets.">
+<meta property="og:title" content="MOOD ON — synthé tri-timbral pour MPC et Force"><meta property="og:image" content="img/panel.jpg">
+<style>
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Light.ttf);font-weight:300}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Regular.ttf);font-weight:400}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-SemiBold.ttf);font-weight:600}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Bold.ttf);font-weight:700}
+:root{--bg:#141517;--panel:#1d1e21;--line:#2f3135;--txt:#ececec;--mut:#9b9da2;--hi:#ffa83c;--metal:linear-gradient(180deg,#f4f5f6,#a9acb2 55%,#dfe1e3)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 TW,'DejaVu Sans Condensed',system-ui,sans-serif}
+a{color:var(--hi)}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{border-top:5px solid var(--hi);padding:56px 0 24px}
+.logo{font-weight:700;font-size:clamp(48px,10vw,120px);line-height:1;letter-spacing:.22em;margin:0;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #0008)}
+.tag{font-weight:600;font-size:clamp(19px,2.4vw,26px);margin:14px 0 4px}
+.by{color:var(--mut);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:6px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:var(--hi);color:#1a1000;box-shadow:0 3px 0 #000}.btn.sec{border:1px solid #5a5d63;color:var(--txt)}
+.hero{margin:32px 0 0;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px #000a}.hero img{display:block;width:100%;height:auto}
+.specs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;color:var(--mut);font-size:15px}.specs b{color:var(--txt);font-weight:600}
+section{padding:64px 0 8px}h2{font-weight:700;font-size:30px;margin:0 0 6px}
+h2 .bar{display:inline-block;background:#d2d4d7;color:#111;font-size:13px;letter-spacing:.08em;padding:2px 10px;vertical-align:middle;margin-right:12px;border-radius:2px}
+.lead{color:var(--mut);max-width:760px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px 20px 16px}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.card h3:before{content:"";width:12px;height:4px;border-radius:2px;background:var(--hi);box-shadow:0 0 8px #ffa83c99}
+.card p{margin:0;color:#c9cacd;font-size:15.5px}
+.shot{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;margin:0 0 44px}.shot.rev{grid-template-columns:1fr 1.35fr}.shot.rev figure{order:2}
+figure{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#000}figure img{display:block;width:100%;height:auto}
+.shot h3{margin:0 0 8px;font-size:22px}.shot p{margin:0 0 10px;color:#c9cacd}
+.pre{display:flex;flex-wrap:wrap;gap:8px}.pre span{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14.5px}.pre span b{color:var(--hi);font-weight:700;margin-left:6px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:820px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px 14px 64px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:32px;border-radius:5px;background:var(--hi);color:#1a1000;font-weight:700;display:grid;place-items:center}
+code{background:#292a2e;border-radius:4px;padding:1px 6px;font-size:.92em}
+footer{margin-top:72px;border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media (max-width:760px){.shot,.shot.rev{grid-template-columns:1fr}.shot.rev figure{order:0}header{padding-top:36px}}
+</style></head><body>
+<header><div class="wrap">
+<h1 class="logo">MOOD ON</h1>
+<p class="tag">Synthé tri-timbral pour Akai MPC et Force</p>
+<div class="by">onceanquagh · plugin VST2 · inspiré du Moog One</div>
+<div class="cta">
+<a class="btn main" href="mood-on-1.5.3-mpc.zip" download>Télécharger MOOD ON 1.5</a>
+<a class="btn sec" href="MOOD-ON-manuel.pdf">Manuel (PDF, FR)</a>
+<a class="btn sec" href="#installer">Installer</a></div>
+<div class="hero"><img src="img/panel.jpg" alt="Page oscillateurs du timbre 1 de MOOD ON sur l'écran de la MPC : fond métal brossé, potards, boutons de formes d'onde" width="1280" height="628"></div>
+<div class="specs"><span><b>3</b> timbres</span><span><b>3</b> oscillateurs par timbre</span><span>filtre <b>SVF / Ladder</b></span><span>séquenceur <b>64 pas</b></span><span>arpégiateur par timbre</span><span><b>200</b> presets + <b>30</b> utilisateur</span></div>
+</div></header>
+<main class="wrap">
+<section><h2><span class="bar">SON</span>Ce qu'il y a dedans</h2>
+<p class="lead">Un synthé qui joue trois sons à la fois. Chaque timbre a ses oscillateurs, son filtre, ses enveloppes, son LFO, son arpégiateur et son séquenceur ; les trois partagent les effets.</p>
+<div class="grid">
+<div class="card"><h3>3 timbres</h3><p>En mode Layer, les trois timbres jouent les mêmes notes pour des sons épais. En mode Multi, chacun reçoit son propre canal MIDI.</p></div>
+<div class="card"><h3>3 oscillateurs</h3><p>Sinus, triangle, dent de scie ou carré, largeur d'impulsion, octave, désaccord fin, bruit et dérive analogique. Mono, legato, poly ou unisson.</p></div>
+<div class="card"><h3>Un filtre, trois types</h3><p>SVF 12 dB, SVF 24 dB ou Ladder, en passe-bas, passe-bande, passe-haut ou notch, avec drive, suivi du clavier et enveloppe.</p></div>
+<div class="card"><h3>Séquenceur 64 pas</h3><p>32 curseurs par page, deux pages. Chaque timbre a sa longueur : des boucles de 5, 7 ou 64 pas qui se décalent, polymétrie comprise.</p></div>
+<div class="card"><h3>Arpégiateur</h3><p>Quatre modes, quatre styles (Normal, Incl, Played, Chord), swing, latch, gate, 1 à 4 octaves, de 1/2 à 1/64.</p></div>
+<div class="card"><h3>Effets</h3><p>Chorus, delay et reverb communs, avec un niveau de sortie par timbre.</p></div>
+</div></section>
+<section><h2><span class="bar">ÉCRAN</span>Les pages, du bout du doigt</h2>
+<p class="lead">Six touches de fonction : un timbre chacune pour les trois premières (OSC, FILT, MOD), puis ARP et séquenceur, MULTI et PRESET, FX. Les Q-Links suivent la page affichée.</p>
+<div class="shot rev"><figure><img src="img/filter.jpg" alt="Filtre et enveloppes du timbre 1" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Filtre et enveloppes</h3><p>Cutoff, résonance, drive, mode et type de filtre, deux enveloppes ADSR en faders.</p></div></div>
+<div class="shot"><figure><img src="img/seq.jpg" alt="Séquenceur, pas 1 à 32" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Séquenceur</h3><p>Chaque curseur donne un décalage en demi-tons depuis la plus basse touche tenue. Tout en bas, c'est un silence.</p></div></div>
+<div class="shot rev"><figure><img src="img/arp.jpg" alt="Arpégiateur du timbre 1" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Arpégiateur</h3><p>Modes, styles, swing, latch, gate, vélocité fixe. Le séquenceur se branche dessus.</p></div></div>
+<div class="shot"><figure><img src="img/multi.jpg" alt="Page multitimbrale" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Multi</h3><p>Allume les timbres, choisis Layer ou Multi, règle canaux MIDI et nombre de voix.</p></div></div>
+<div class="shot rev"><figure><img src="img/preset.jpg" alt="Page des presets : banques et slots" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Presets</h3><p>Dix-sept banques de trente slots : touche une banque, puis un son. La banque User garde tes sons.</p></div></div>
+<div class="shot"><figure><img src="img/fx.jpg" alt="Page des effets" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Effets</h3><p>Chorus, delay, reverb, et le volume de chaque timbre.</p></div></div>
+</section>
+<section><h2><span class="bar">SONS</span>200 presets</h2>
+<p class="lead">Rangés par familles. Les 24 premiers sont ceux de la banque Original ; la banque User offre 30 emplacements pour tes réglages.</p>
+<div class="pre"><span>Original<b>24</b></span><span>Basses<b>22</b></span><span>Leads<b>22</b></span><span>Nappes<b>24</b></span><span>Cordes<b>8</b></span><span>Cuivres<b>6</b></span><span>Claviers<b>14</b></span><span>Plucks<b>8</b></span><span>Cloches<b>6</b></span><span>Orgues<b>4</b></span><span>FX / Bruits<b>8</b></span><span>Drones<b>4</b></span><span>Arps<b>12</b></span><span>Séquences<b>14</b></span><span>Layers<b>12</b></span><span>Multis<b>12</b></span></div></section>
+<section id="installer"><h2><span class="bar">INSTALLER</span>En quatre étapes</h2>
+<p class="lead">Pour les MPC et Force autonomes (MPC OS 3.10.1 ou plus récent).</p>
+<ol class="steps">
+<li>Dans <i>Preferences → Enhancements (Beta)</i>, active <b>Enable Enhancements</b> puis <b>External Plugin Support</b>.</li>
+<li>Télécharge <a href="mood-on-1.5.3-mpc.zip" download>mood-on-1.5.3-mpc.zip</a> et dézippe-le.</li>
+<li>Copie le dossier <code>onceanquagh - VST - MOOD ON</code> dans un dossier nommé exactement <code>VST2 Plugins</code>, à la racine d'une clé USB, d'une carte SD ou du disque interne. Les 200 presets (.xpl) sont dans son sous-dossier <code>Presets</code>.</li>
+<li>Redémarre la machine : MOOD ON apparaît dans <i>External Plugins</i>. Charge-le sur une piste comme un instrument.</li>
+</ol>
+<p class="lead" style="margin-top:20px">Le manuel détaille chaque page : <a href="MOOD-ON-manuel.pdf">MOOD-ON-manuel.pdf</a>.</p></section>
+</main>
+<footer><div class="wrap">Projet indépendant inspiré de la disposition du Moog One, sans affiliation avec un fabricant. MPC et Force sont des marques d'inMusic. Construit avec le MPC Plugin SDK d'inMusic. Police Titillium Web sous licence SIL OFL (<code>fonts/</code>). onceanquagh.</div></footer>
+</body></html>
