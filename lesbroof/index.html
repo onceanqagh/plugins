@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lesbroof — synthé à tables d'ondes pour MPC, Force et consoles · onceanquagh</title>
+<meta name="description" content="lesbroof : synthé à tables d'ondes inspiré du Blofeld, pour Akai MPC et Force (plugin VST2) et en expandeur MIDI 16 parties sur Anbernic RG35XX H et Trimui Brick Pro. 3072 sons.">
+<meta property="og:title" content="lesbroof — synthé à tables d'ondes · onceanquagh"><meta property="og:image" content="img/panel_0.jpg">
+<style>
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Light.ttf);font-weight:300}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Regular.ttf);font-weight:400}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-SemiBold.ttf);font-weight:600}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Bold.ttf);font-weight:700}
+:root{--face:#d5d7d8;--face2:#e7e8e9;--card:#f3f4f4;--line:#b9bdc0;--ink:#1d2124;--mut:#5c636a;--bez:#1b1d20;--pill:#9fb3a3;--acc:#3f7350}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(#dfe0e1,#cfd1d3);color:var(--ink);font:400 17px/1.6 TW,'DejaVu Sans Condensed',system-ui,sans-serif}
+a{color:var(--acc)}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{background:var(--bez);color:#eee;padding:48px 0 40px;border-bottom:6px solid var(--pill)}
+.logo{display:block;width:min(520px,80vw);height:auto;margin:0}
+.tag{font-weight:600;font-size:clamp(19px,2.4vw,26px);margin:18px 0 4px}
+.by{color:#9aa1a8;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.btn{display:inline-flex;align-items:center;padding:12px 20px;border-radius:24px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:var(--pill);color:#121517;box-shadow:0 3px 0 #000}.btn.sec{border:1px solid #555b61;color:#eee}
+.hero{margin:32px 0 0;border-radius:10px;overflow:hidden;border:1px solid #333;box-shadow:0 20px 50px #000a}.hero img{display:block;width:100%;height:auto}
+.specs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;color:#9aa1a8;font-size:15px}.specs b{color:#fff;font-weight:600}
+section{padding:64px 0 8px}h2{font-weight:700;font-size:30px;margin:0 0 6px}
+h2 .bar{display:inline-block;background:var(--pill);color:#121517;font-size:13px;letter-spacing:.08em;padding:3px 12px;vertical-align:middle;margin-right:12px;border-radius:12px}
+.lead{color:var(--mut);max-width:780px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 20px 16px}
+.card h3{margin:0 0 6px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.card h3:before{content:"";width:14px;height:6px;border-radius:3px;background:var(--pill)}
+.card p{margin:0;color:#3a4046;font-size:15.5px}
+.shot{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;margin:0 0 44px}.shot.rev{grid-template-columns:1fr 1.35fr}.shot.rev figure{order:2}
+figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#000;box-shadow:0 10px 30px #0003}figure img{display:block;width:100%;height:auto}
+.shot h3{margin:0 0 8px;font-size:22px}.shot p{margin:0 0 10px;color:#3a4046}
+.pre{display:flex;flex-wrap:wrap;gap:8px}.pre span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 14px;font-size:14.5px}.pre span b{color:var(--acc);font-weight:700;margin-left:6px}
+.ql{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:460px;margin:8px 0}.ql div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:13.5px;line-height:1.25}.ql div b{display:block;color:var(--acc);font-size:12px}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:840px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px 14px 64px;position:relative}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:32px;border-radius:16px;background:var(--pill);color:#111;font-weight:700;display:grid;place-items:center}
+code{background:#c8cbce;border-radius:4px;padding:1px 6px;font-size:.92em}
+footer{margin-top:72px;background:var(--bez);color:#9aa1a8;padding:28px 0 48px;font-size:14px}footer b{color:#eee}
+@media (max-width:760px){.shot,.shot.rev{grid-template-columns:1fr}.shot.rev figure{order:0}header{padding-top:32px}}
+</style></head><body>
+<header><div class="wrap">
+<h1 style="margin:0"><img class="logo" src="img/logo_light.png" alt="lesbroof" width="831" height="150"></h1>
+<p class="tag">Synthé à tables d'ondes pour Akai MPC et Force, et expandeur 16 parties sur console de poche</p>
+<div class="by">onceanquagh · plugin VST2 · RG35XX H · Trimui Brick Pro · inspiré du Blofeld</div>
+<div class="cta">
+<a class="btn main" href="lesbroof-0.7.0-mpc.zip" download>Télécharger lesbroof 0.7 (MPC / Force)</a>
+<a class="btn sec" href="lesbroof-manuel.pdf">Manuel (PDF, FR)</a>
+<a class="btn sec" href="lesbroof-consoles-0.7.0.zip" download>Version consoles</a>
+<a class="btn sec" href="#installer">Installer</a></div>
+<div class="hero"><img src="img/panel_0.jpg" alt="Page OSC de lesbroof sur l'écran de la Force : écran LCD avec les formes d'onde des trois oscillateurs, grille de 16 potards" width="1280" height="628"></div>
+<div class="specs"><span><b>3</b> oscillateurs à tables d'ondes</span><span><b>2</b> filtres, 8 types</span><span><b>2</b> enveloppes, 2 LFO</span><span>drive, chorus, delay, reverb</span><span><b>3072</b> sons</span><span>jusqu'à <b>16</b> voix</span></div>
+</div></header>
+<main class="wrap">
+<section><h2><span class="bar">SON</span>Ce qu'il y a dedans</h2>
+<p class="lead">Un synthé numérique dans l'esprit du Waldorf Blofeld : trois oscillateurs qui balaient des tables d'ondes, deux filtres en série ou en parallèle, des enveloppes et des LFO, et une chaîne d'effets. Le même moteur tourne dans la Force et sur les consoles.</p>
+<div class="grid">
+<div class="card"><h3>Trois oscillateurs</h3><p>Sept tables (Harmo, Saw-Sqr, PWM, Formant, Sync, Bell, Tri-Sine), chacune balayée par le réglage Wave. Transposition, désaccord de l'osc 2, niveaux séparés.</p></div>
+<div class="card"><h3>Bruit et ring mod</h3><p>Un bruit blanc et une modulation en anneau entre oscillateurs pour les timbres métalliques.</p></div>
+<div class="card"><h3>Deux filtres</h3><p>Passe-bas, passe-bande, passe-haut en 12 ou 24 dB, notch ou bypass ; en série ou en parallèle. Drive et suivi de clavier sur le filtre 1.</p></div>
+<div class="card"><h3>Enveloppes et LFO</h3><p>Une ADSR pour le filtre, une pour l'amplitude, dessinées en direct sur l'écran LCD. Deux LFO, cinq formes.</p></div>
+<div class="card"><h3>Effets</h3><p>Drive, chorus, delay avec retour, reverb. Un seul interrupteur pour tout couper et gagner du calcul.</p></div>
+<div class="card"><h3>Polyphonie réglable</h3><p>4 à 16 voix par instance sur la Force ; 32 voix réparties sur 16 parties sur console. La charge du processeur s'affiche sur la page FX.</p></div>
+</div></section>
+
+<section><h2><span class="bar">ÉCRAN</span>Une façade claire, un écran qui dessine</h2>
+<p class="lead">Quatre pages : OSC, FILTER, MOD, FX. À gauche, un écran LCD montre les formes d'onde et les courbes d'enveloppe. À droite, une grille de 4 × 4 potards rangée exactement comme les 16 Q-Links de la machine.</p>
+<div class="shot"><figure><img src="img/panel_1.jpg" alt="Page FILTER : courbe de l'enveloppe de filtre et réglages des deux filtres" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Filtres</h3><p>Filtre 1, ses réglages de caractère, le filtre 2 et l'enveloppe de filtre, dont la courbe se redessine quand on tourne.</p></div></div>
+<div class="shot rev"><figure><img src="img/panel_2.jpg" alt="Page MOD : enveloppes filtre et ampli, forme du LFO" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Modulation</h3><p>Les deux enveloppes l'une sous l'autre, la forme du LFO 1, et une ligne « performance » avec les réglages qu'on tourne en jouant.</p></div></div>
+<div class="shot"><figure><img src="img/panel_3.jpg" alt="Page FX : effets, polyphonie et barre de charge du processeur" loading="lazy" width="1280" height="628"></figure>
+<div><h3>Effets et voix</h3><p>Toute la chaîne d'effets, la polyphonie et une barre de charge du processeur pour savoir où on en est.</p></div></div>
+<h3 style="margin:0 0 4px">Q-Links : la même grille que l'écran</h3>
+<p class="lead" style="margin-bottom:8px">La fenêtre Q-LINKS de la machine est une grille de 4 × 4 : chaque case correspond à la même case de l'écran du plugin. Exemple, page OSC, telle qu'on la voit dans la fenêtre Q-LINKS :</p>
+<div class="ql">
+<div>Osc 1 Shape</div><div>Osc 1 Wave</div><div>Osc 1 Semi</div><div>Osc 1 Level</div>
+<div>Osc 2 Shape</div><div>Osc 2 Wave</div><div>Osc 2 Semi</div><div>Osc 2 Level</div>
+<div>Osc 3 Shape</div><div>Osc 3 Wave</div><div>Osc 3 Semi</div><div>Osc 3 Level</div>
+<div>Detune 2</div><div>Noise</div><div>Ring Mod</div><div>Volume</div></div>
+</section>
+
+<section><h2><span class="bar">SONS</span>3072 presets</h2>
+<p class="lead">Trois jeux de 1024 sons convertis depuis des banques au format Blofeld, rangés dans le navigateur de presets de la MPC par jeu puis par catégorie. Le premier preset, Init, est un son de départ neutre.</p>
+<div class="pre"><span>Factory 2012<b>1024</b></span><span>Factory 2008<b>1024</b></span><span>Easter Sounds<b>1024</b></span></div>
+<div class="pre" style="margin-top:12px"><span>Poly<b>519</b></span><span>Pad<b>515</b></span><span>Arp<b>380</b></span><span>Keys<b>348</b></span><span>Bass<b>316</b></span><span>Lead<b>310</b></span><span>Atmo<b>214</b></span><span>Perc<b>145</b></span><span>FX<b>145</b></span><span>Mono<b>106</b></span><span>Seq<b>67</b></span><span>Drum<b>4</b></span></div>
+<p class="lead" style="margin-top:14px">La conversion est approchée : lesbroof n'a pas les tables d'ondes d'usine du Blofeld, chaque son prend la table la plus proche.</p></section>
+
+<section><h2><span class="bar">CONSOLE</span>Expandeur de poche</h2>
+<p class="lead">Sur Anbernic RG35XX H (Knulli) et Trimui Brick Pro, lesbroof devient un expandeur Multi : 16 parties sur les canaux MIDI 1 à 16, 32 voix, les mêmes 3072 sons. On le joue avec un clavier USB branché sur la console, ou depuis un ordinateur en USB.</p>
+<div class="shot"><figure><img src="img/console_1.png" alt="Page PRESETS de la console : jeu Factory 2012, catégorie Pad" loading="lazy" width="640" height="480"></figure>
+<div><h3>Presets par catégorie</h3><p>Gauche/Droite change de catégorie, L2/R2 de jeu, A charge le son dans la partie. Program Change et Bank Select marchent sur chaque canal.</p></div></div>
+<div class="shot rev"><figure><img src="img/console_0.png" alt="Page MULTI de la console : 16 parties avec nom, catégorie et volume" loading="lazy" width="640" height="480"></figure>
+<div><h3>Multi 16 parties</h3><p>Une partie par canal MIDI, avec son volume, sa catégorie et un témoin d'activité. Toutes les pages de réglages sont aussi sur la console.</p></div></div>
+<p class="lead"><a href="lesbroof-consoles-0.7.0.zip" download>Télécharger lesbroof-consoles-0.7.0.zip</a> · installation détaillée dans le <a href="lesbroof-manuel.pdf">manuel</a>.</p></section>
+
+<section id="installer"><h2><span class="bar">INSTALLER</span>Sur MPC et Force</h2>
+<p class="lead">Pour les MPC et Force autonomes (MPC OS 3.10.1 ou plus récent).</p>
+<ol class="steps">
+<li>Dans <i>Preferences → Enhancements (Beta)</i>, active <b>Enable Enhancements</b> puis <b>External Plugin Support</b>.</li>
+<li>Télécharge <a href="lesbroof-0.7.0-mpc.zip" download>lesbroof-0.7.0-mpc.zip</a> et dézippe-le.</li>
+<li>Copie le dossier <code>onceanquagh - VST - Lesbroof</code> dans un dossier nommé exactement <code>VST2 Plugins</code>, à la racine d'une clé USB, d'une carte SD ou du disque interne. Supprime avant les anciens dossiers BlofCore ou Bluffe s'il y en a.</li>
+<li>Redémarre la machine : lesbroof apparaît dans <i>External Plugins</i>. Charge-le sur une piste comme n'importe quel instrument.</li></ol>
+<p class="lead" style="margin-top:18px">C'est un instrument, pas un effet. Cette version n'a pas encore été testée sur du matériel réel. Tout est expliqué dans le <a href="lesbroof-manuel.pdf">manuel</a>.</p></section>
+</main>
+<footer><div class="wrap">lesbroof 0.7 · par <b>onceanquagh</b> · décembre 2026<br>
+Police Titillium Web (licence SIL OFL, voir <code>fonts/</code>). Le logo est une image.<br>
+Projet indépendant inspiré du Blofeld, sans affiliation avec Waldorf. Blofeld est une marque de Waldorf Music ; MPC et Force sont des marques d'inMusic.</div></footer>
+</body></html>
