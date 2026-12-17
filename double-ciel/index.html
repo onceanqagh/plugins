@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Ciel — réverbe à double moteur pour MPC et Force · onceanquagh</title>
+<meta name="description" content="Double Ciel : réverbe à double moteur pour Akai MPC et Force. 12 machines, routage série / parallèle / split, Infinite par moteur, 111 sons.">
+<meta property="og:title" content="Double Ciel — réverbe à double moteur"><meta property="og:image" content="img/engine-a.jpg">
+<style>
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Light.ttf);font-weight:300}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Regular.ttf);font-weight:400}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-SemiBold.ttf);font-weight:600}
+@font-face{font-family:TW;src:url(fonts/TitilliumWeb-Bold.ttf);font-weight:700}
+:root{--bg:#dfe2e7;--card:#f6f7f9;--txt:#1f2228;--mut:#5d636e;--a:#ff6a2b;--b:#2f7bff;--v:#8b5cf6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(#e9ebee,var(--bg) 600px);color:var(--txt);font:400 17px/1.6 TW,system-ui,sans-serif}
+a{color:var(--txt)}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:56px 0 24px}
+.logo{font-weight:300;font-size:clamp(48px,9.5vw,112px);line-height:1;letter-spacing:.14em;margin:0}
+.dots{display:flex;gap:10px;margin:18px 0 0}.dots i{width:44px;height:8px;border-radius:4px;background:var(--a)}.dots i:nth-child(2){background:var(--b)}.dots i:nth-child(3){background:var(--v)}
+.tag{font-weight:600;font-size:clamp(19px,2.4vw,26px);margin:18px 0 4px}
+.by{color:var(--mut);font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;font-size:16px;background:var(--card);box-shadow:0 4px 0 #b9bec7,0 8px 14px #0002}
+.btn.main{background:#1f2228;color:#fff;box-shadow:0 4px 0 #000,0 8px 14px #0003}.btn.main:after{content:"";width:22px;height:3px;border-radius:2px;background:var(--a)}
+.hero{margin:32px 0 0;border-radius:14px;overflow:hidden;box-shadow:0 10px 0 #b3b8c1,0 24px 40px #0003}.hero img{display:block;width:100%;height:auto}
+.specs{display:flex;flex-wrap:wrap;gap:8px 22px;margin:26px 0 0;color:var(--mut);font-size:15px}.specs b{color:var(--txt);font-weight:600}
+section{padding:64px 0 8px}h2{font-weight:700;font-size:30px;margin:0 0 6px}
+h2 .bar{display:inline-block;background:#1f2228;color:#fff;font-size:13px;letter-spacing:.08em;padding:2px 10px;vertical-align:middle;margin-right:12px;border-radius:3px}
+.lead{color:var(--mut);max-width:760px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border-radius:12px;padding:18px 20px 14px;box-shadow:0 5px 0 #c2c7cf,0 10px 18px #0001}
+.card h3{margin:0 0 4px;font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.card h3:before{content:"";width:14px;height:4px;border-radius:2px;background:var(--a)}.card:nth-child(even) h3:before{background:var(--b)}
+.card p{margin:0;color:var(--mut);font-size:15.5px}
+.shot{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:36px;align-items:center;margin:0 0 44px}
+figure{margin:0;border-radius:12px;overflow:hidden;box-shadow:0 6px 0 #b9bec7,0 14px 24px #0002}figure img{display:block;width:100%;height:auto}
+.shot h3{margin:0 0 8px;font-size:22px}.shot p{margin:0 0 10px;color:var(--mut)}
+.pre{display:flex;flex-wrap:wrap;gap:8px}.pre span{background:var(--card);border-radius:20px;padding:4px 14px;font-size:14.5px;box-shadow:0 3px 0 #c2c7cf}.pre span b{font-weight:700;margin-left:6px;color:var(--a)}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:820px}
+ol.steps li{counter-increment:s;background:var(--card);border-radius:12px;padding:14px 18px 14px 64px;position:relative;box-shadow:0 4px 0 #c2c7cf}
+ol.steps li:before{content:counter(s);position:absolute;left:16px;top:12px;width:34px;height:32px;border-radius:6px;background:#1f2228;color:#fff;font-weight:700;display:grid;place-items:center}
+code{background:#d3d7de;border-radius:4px;padding:1px 6px;font-size:.92em}
+footer{margin-top:72px;border-top:1px solid #c3c8d0;padding:28px 0 48px;color:var(--mut);font-size:14px}
+@media (max-width:760px){.shot{grid-template-columns:1fr}header{padding-top:36px}}
+</style></head><body>
+<header><div class="wrap">
+<h1 class="logo">DOUBLE CIEL</h1>
+<div class="dots"><i></i><i></i><i></i></div>
+<p class="tag">Réverbe à double moteur pour Akai MPC et Force</p>
+<div class="by">onceanquagh · plugin VST2 · effet d'insert</div>
+<div class="cta">
+<a class="btn main" href="double-ciel-1.1.0-mpc.zip" download>Télécharger Double Ciel 1.1</a>
+<a class="btn" href="DOUBLE-CIEL-manuel.pdf" download>Manuel (PDF, FR)</a>
+<a class="btn" href="#installer">Installer</a></div>
+<div class="hero"><img src="img/engine-a.jpg" alt="La page ENGINE A de Double Ciel sur l'écran de la MPC : écran de machine, 12 boutons, potards blancs" width="1280" height="628"></div>
+<div class="specs"><span><b>2</b> moteurs</span><span><b>12</b> machines</span><span>série · parallèle · <b>split</b></span><span><b>Infinite</b> par moteur</span><span><b>111</b> sons</span><span>MPC Sample : <b>Knob FX</b></span></div>
+</div></header>
+<main class="wrap">
+<section><h2><span class="bar">MACHINES</span>Douze réverbes, deux à la fois</h2>
+<p class="lead">Chaque moteur fait tourner l'une des douze machines. Deux réglages propres à chaque machine (Param 1 et Param 2) changent de nom à l'écran avec elle.</p>
+<div class="grid"><div class="card"><h3>Reflect</h3><p>Premières réflexions, source déplaçable</p></div><div class="card"><h3>Cloud</h3><p>Nappe très diffuse, jusqu&#x27;à 60 s</p></div><div class="card"><h3>Shimmer</h3><p>Queue qui monte ou descend : −1 oct … +2 oct</p></div><div class="card"><h3>Bloom</h3><p>La réverbe gonfle après l&#x27;attaque</p></div><div class="card"><h3>Chorale</h3><p>Formants de voix, A → U</p></div><div class="card"><h3>Magneto</h3><p>Écho à bande, 1 à 6 têtes</p></div><div class="card"><h3>Nonlinear</h3><p>Reverse, swoosh, gate, chop</p></div><div class="card"><h3>Room</h3><p>Petite pièce, graves réglables</p></div><div class="card"><h3>Hall</h3><p>Grande salle, avec Swell</p></div><div class="card"><h3>Chamber</h3><p>Chambre d&#x27;écho, 5 couleurs</p></div><div class="card"><h3>Plate</h3><p>Petite à lampe ou grande</p></div><div class="card"><h3>Spring</h3><p>1 à 3 ressorts, Dwell</p></div></div></section>
+<section><h2><span class="bar">ÉCRAN</span>Deux pages, une par moteur</h2>
+<div class="shot"><figure><img src="img/machines.jpg" alt="Écran de machine, 12 boutons, routage, boutons power et infinite" loading="lazy" width="460" height="628"></figure>
+<div><h3>Machine et routage</h3><p>Un écran noir avec l'icône de la machine, douze boutons pour la choisir, le routage en quatre boutons. Les boutons power s'allument en orange pour A, en bleu pour B ; Infinite en violet.</p>
+<h3>Potards</h3><p>Decay, Pre-delay, Tone, Mod ; Param 1, Param 2, LoCut, Pan ; Mix, Level, Output, Dry Kill. Les 16 Q-Links suivent les quatre colonnes.</p></div></div>
+<figure><img src="img/engine-b.jpg" alt="La page ENGINE B, en bleu" loading="lazy" width="1280" height="628"></figure></section>
+<section><h2><span class="bar">INFINITE</span>Figer sans couper le jeu</h2>
+<p class="lead">Infinite A et Infinite B figent chacun leur moteur : la nappe tient, l'autre moteur continue de réverbérer ce que tu joues. En Single, une doublure reprend tes réglages pendant le gel, pour que les notes jouées par-dessus gardent leur réverbe. Au pied : passe par le MIDI Learn de la MPC.</p></section>
+<section><h2><span class="bar">SONS</span>111 presets</h2>
+<p class="lead">Rangés en dossiers, pour les salles comme pour les nappes infinies.</p><div class="pre"><span>Halls<b>12</b></span><span>Rooms<b>10</b></span><span>Chambers<b>6</b></span><span>Plates<b>10</b></span><span>Springs<b>8</b></span><span>Reflections<b>6</b></span><span>Ambient<b>12</b></span><span>Shimmer<b>10</b></span><span>Choirs<b>6</b></span><span>Echoes<b>8</b></span><span>Nonlinear<b>8</b></span><span>Dual<b>15</b></span></div></section>
+<section id="installer"><h2><span class="bar">INSTALLER</span>En quatre étapes</h2>
+<ol class="steps">
+<li>MPC OS 3.10.1 ou plus récent. Dans <i>Preferences → Enhancements (Beta)</i>, active <b>Enable Enhancements</b> puis <b>External Plugin Support</b>.</li>
+<li>Télécharge <a href="double-ciel-1.1.0-mpc.zip" download>double-ciel-1.1.0-mpc.zip</a> et dézippe-le.</li>
+<li>Copie le dossier <code>onceanquagh - VST - Double Ciel</code> dans un dossier nommé exactement <code>VST2 Plugins</code>, à la racine d'une clé USB, d'une carte SD ou du disque interne.</li>
+<li>Redémarre la machine : Double Ciel apparaît dans les effets d'insert <i>External Plugins</i>.</li></ol>
+<p class="lead" style="margin-top:18px">Cette version a été testée sur du matériel réel. Tout est expliqué dans le <a href="DOUBLE-CIEL-manuel.pdf" download>manuel</a>.</p></section>
+</main>
+<footer><div class="wrap">Double Ciel · onceanquagh · version 1.1 · décembre 2026<br>Projet indépendant, conçu de zéro, sans affiliation avec un fabricant de pédales. MPC et Force sont des marques d'inMusic. Construit avec le MPC Plugin SDK d'inMusic. Police Titillium Web sous licence SIL OFL (<code>fonts/</code>).</div></footer>
+</body></html>
